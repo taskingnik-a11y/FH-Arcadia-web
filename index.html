@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Arcadia - Interactive Garden Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Roboto:wght@300;400;500;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #50504f 0%, #554f42 100%);
+      background-image: url('https://thumbs.dreamstime.com/b/dark-garden-gate-vines-shrubs-night-56253230.jpg');
+      background-size: cover;
+      background-attachment: fixed;
+      background-blend-mode: overlay;
+      background-color: rgba(109, 110, 109, 0.9);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #4a4a4a;
+      overflow-x: hidden;
+    }
+
+    header {
+      width: 100%;
+      height: 100px;
+      background: linear-gradient(to right, #3a3f5c 0%, #4a537c 100%);
+      color: #f7f3e9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      font-family: 'Cinzel Decorative', cursive;
+      font-size: 36px;
+      letter-spacing: 6px;
+      box-shadow: 0 6px 20px rgba(58, 92, 64, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 3px solid #d4a55e;
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      padding: 30px;
+      gap: 30px;
+    }
+
+    .sidebar {
+      width: 250px;
+      background: rgba(119, 187, 204, 0.95);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      color: #4a4a4a;
+      position: sticky;
+      top: 130px;
+      height: calc(100vh - 160px);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(58, 92, 64, 0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212, 165, 94, 0.3);
+      overflow-y: auto;
+    }
+
+    .sidebar button {
+      background: linear-gradient(to bottom, #5a748c, #4a537c);
+      border: none;
+      padding: 16px 20px;
+      color: #f7f3e9;
+      font-weight: 600;
+      font-size: 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 8px rgba(58, 92, 64, 0.2);
+    }
+
+    .sidebar button:hover {
+      background: linear-gradient(to bottom, #6b9c9c, #5a7e8c);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(58, 92, 64, 0.3);
+    }
+
+    .sidebar button i {
+      font-size: 20px;
+    }
+
+    .main {
+      flex: 1;
+      padding: 30px;
+      position: relative;
+      background: rgba(173, 241, 238, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(58, 92, 64, 0.15);
+      border: 1px solid rgba(212, 165, 94, 0.2);
+      backdrop-filter: blur(5px);
+      overflow-y: auto;
+      max-height: calc(100vh - 160px);
+    }
+
+    .main h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 82px;
+      color: #3a435c;
+      text-align: center;
+      margin-top: 40px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      letter-spacing: 2px;
+    }
+
+    .right-banner {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      background: linear-gradient(135deg, #f7f3e9, #e8e1d1);
+      border-left: 6px solid #d4a55e;
+      padding: 25px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 22px;
+      font-weight: bold;
+      color: #3a485c;
+      box-shadow: 5px 5px 15px rgba(58, 85, 92, 0.2);
+      border-radius: 0 12px 12px 0;
+      transform: rotate(2deg);
+    }
+
+    /* ACKNOWLEDGEMENT SECTION IN MAIN CONTENT */
+    #acknowledgement {
+      margin-top: 40px;
+      background: linear-gradient(145deg, #f7f3e9, #e8e1d1);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(58, 92, 64, 0.2);
+      border: 2px solid #d4a55e;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #acknowledgement::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(to right, #d4a55e, #e8c17c, #d4a55e);
+    }
+
+    #acknowledgement h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #3a5c40;
+      margin-bottom: 25px;
+      text-align: center;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    #acknowledgement h2::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 25%;
+      width: 50%;
+      height: 3px;
+      background: linear-gradient(to right, transparent, #d4a55e, transparent);
+    }
+
+    #acknowledgement p {
+      color: #5a7c60;
+      font-size: 18px;
+      line-height: 1.7;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Center Bangla text both horizontally and vertically inside the acknowledgement */
+    #acknowledgement p.bangla {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* ACKNOWLEDGEMENTS SLIDE PANEL */
+    #acknowledgements-panel {
+      position: fixed;
+      top: 0;
+      right: -500px;
+      width: 480px;
+      height: 100vh;
+      background: linear-gradient(145deg, #f7f3e9, #e8e1d1);
+      box-shadow: -10px 0 30px rgba(0, 0, 0, 0.3);
+      z-index: 1003;
+      transition: right 0.4s ease-in-out;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-left: 5px solid #d4a55e;
+    }
+
+    #acknowledgements-panel.open {
+      right: 0;
+    }
+
+    .acknowledgements-header {
+      background: linear-gradient(to right, #4a7c79, #5a8c85);
+      padding: 25px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid #d4a55e;
+    }
+
+    .acknowledgements-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: #f7f3e9;
+      margin: 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .acknowledgements-close {
+      background: linear-gradient(to bottom, #e74c3c, #c0392b);
+      color: white;
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .acknowledgements-close:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .acknowledgements-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 25px;
+    }
+
+    .acknowledgements-intro {
+      background: rgba(255, 255, 255, 0.7);
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 25px;
+      border-left: 4px solid #d4a55e;
+    }
+
+    .acknowledgements-intro p {
+      color: #5a7c60;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+      text-align: center;
+    }
+
+    .acknowledgements-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .acknowledgement-category {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(58, 92, 64, 0.1);
+      border: 1px solid #e8e1d1;
+      transition: transform 0.3s ease;
+    }
+
+    .acknowledgement-category:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(58, 92, 64, 0.15);
+    }
+
+    .category-header {
+      background: linear-gradient(to right, #f7f3e9, #f1ede4);
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #d4a55e;
+    }
+
+    .category-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #3a5c40;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .category-count {
+      background: #d4a55e;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 15px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .person-list {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .person {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 12px 15px;
+      background: rgba(212, 165, 94, 0.05);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      border-left: 3px solid transparent;
+    }
+
+    .person:hover {
+      background: rgba(212, 165, 94, 0.1);
+      border-left-color: #d4a55e;
+      transform: translateX(5px);
+    }
+
+    .person-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #d4a55e, #c6954a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .person-info {
+      flex: 1;
+    }
+
+    .person-name {
+      font-size: 17px;
+      color: #3a5c40;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .person-title {
+      font-size: 14px;
+      color: #5a7c60;
+      font-style: italic;
+    }
+
+    .acknowledgements-footer {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(212, 165, 94, 0.1);
+      border-radius: 12px;
+      text-align: center;
+      border-top: 2px solid #d4a55e;
+    }
+
+    .acknowledgements-footer p {
+      color: #5a7c60;
+      font-size: 16px;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .acknowledgements-footer strong {
+      color: #3a5c40;
+      font-size: 18px;
+    }
+
+    /* Overlay for when panel is open */
+    .acknowledgements-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1002;
+      display: none;
+    }
+
+    .acknowledgements-overlay.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* COMMENT SECTION */
+    #comment-section {
+      display: none;
+      margin-top: 40px;
+      background: linear-gradient(145deg, #f7f3e9, #e8e1d1);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(58, 92, 64, 0.2);
+      border: 2px solid #d4a55e;
+      position: relative;
+      animation: fadeInUp 0.5s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #d4a55e;
+    }
+
+    #comment-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: #3a5c40;
+      margin: 0;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .close-btn {
+      background: linear-gradient(to bottom, #e74c3c, #c0392b);
+      color: white;
+      border: none;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .close-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    form {
+      max-width: 700px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: #3a5c40;
+      font-size: 18px;
+    }
+
+    select, input[type="text"], textarea {
+      padding: 14px 18px;
+      border: 2px solid #d4a55e;
+      border-radius: 12px;
+      font-size: 17px;
+      font-family: 'Roboto', sans-serif;
+      transition: all 0.3s ease;
+      background: white;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    select:focus, input[type="text"]:focus, textarea:focus {
+      outline: none;
+      border-color: #3a5c40;
+      box-shadow: 0 0 0 3px rgba(58, 92, 64, 0.2);
+      background: white;
+    }
+
+    #nameField {
+      display: none;
+    }
+
+    button[type="submit"] {
+      background: linear-gradient(to right, #d4a55e, #c6954a);
+      color: #3a5c40;
+      padding: 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 12px rgba(58, 92, 64, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button[type="submit"]:hover {
+      background: linear-gradient(to right, #e8c17c, #d4a55e);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(58, 92, 64, 0.3);
+    }
+
+    .comment-list {
+      margin-top: 50px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .comment-list h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: #3a5c40;
+      margin-bottom: 25px;
+      text-align: center;
+      border-bottom: 2px solid #d4a55e;
+      padding-bottom: 10px;
+    }
+
+    .comment {
+      background: linear-gradient(to right, #f7f3e9, #f1ede4);
+      padding: 22px;
+      border-left: 8px solid #d4a55e;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 15px rgba(58, 92, 64, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .comment:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(58, 92, 64, 0.15);
+    }
+
+    .comment::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, #d4a55e, #e8c17c);
+    }
+
+    .comment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .comment strong {
+      color: #3a5c40;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .comment-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .comment-action {
+      background: none;
+      border: none;
+      color: #d4a55e;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s ease;
+      padding: 5px;
+      border-radius: 4px;
+    }
+
+    .comment-action:hover {
+      background: rgba(212, 165, 94, 0.1);
+      transform: scale(1.1);
+    }
+
+    .edit-action:hover {
+      color: #e67e22;
+    }
+
+    .delete-action:hover {
+      color: #e74c3c;
+    }
+
+    .comment p {
+      color: #5a7c60;
+      font-size: 17px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .comment-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      font-size: 14px;
+      color: #8a9c8a;
+    }
+
+    .no-comments {
+      text-align: center;
+      padding: 30px;
+      color: #8a9c8a;
+      font-style: italic;
+      font-size: 18px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 12px;
+      border: 2px dashed #d4a55e;
+    }
+
+    .edit-form {
+      display: none;
+      margin-top: 15px;
+    }
+
+    .edit-form textarea {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .edit-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .save-btn {
+      background: #d4a55e;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .cancel-btn {
+      background: #8a9c8a;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* CREATIVITY ZONE MODAL */
+    #creativity-zone-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1002;
+      overflow-y: auto;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .creativity-modal-content {
+      background: linear-gradient(145deg, #f7f3e9, #e8e1d1);
+      margin: 50px auto;
+      width: 90%;
+      max-width: 1400px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      border: 3px solid #d4a55e;
+      position: relative;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .creativity-modal-header {
+      background: linear-gradient(to right, #4a7c79, #5a8c85);
+      padding: 25px 40px;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .creativity-modal-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: #f7f3e9;
+      margin: 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .creativity-modal-close {
+      background: linear-gradient(to bottom, #e74c3c, #c0392b);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .creativity-modal-close:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .creativity-modal-body {
+      padding: 30px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .participants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    .team-section {
+      background: linear-gradient(145deg, #ffffff, #f7f3e9);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      border: 2px solid #d4a55e;
+      transition: all 0.3s ease;
+    }
+
+    .team-section:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(212, 165, 94, 0.3);
+      border-color: #c6954a;
+    }
+
+    .team-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #d4a55e;
+    }
+
+    .team-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: #3a5c40;
+      margin-bottom: 5px;
+    }
+
+    .team-header .count {
+      font-size: 16px;
+      color: #5a7c60;
+      background: rgba(212, 165, 94, 0.1);
+      padding: 5px 15px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .participant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .participant {
+      background: rgba(212, 165, 94, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      transition: all 0.3s ease;
+      border-left: 4px solid #d4a55e;
+    }
+
+    .participant:hover {
+      background: rgba(212, 165, 94, 0.2);
+      transform: translateX(5px);
+    }
+
+    .participant-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #d4a55e, #c6954a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .participant-info {
+      flex: 1;
+    }
+
+    .participant-name {
+      font-size: 18px;
+      color: #3a5c40;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .participant-role {
+      font-size: 14px;
+      color: #5a7c60;
+      font-style: italic;
+    }
+
+    .participant-number {
+      background: rgba(212, 165, 94, 0.2);
+      color: #3a5c40;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      border: 1px solid #d4a55e;
+    }
+
+    /* FLOWER LIST MODAL */
+    #flower-list-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 1001;
+      overflow-y: auto;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .flower-modal-content {
+      background: linear-gradient(145deg, #f7f3e9, #e8e1d1);
+      margin: 50px auto;
+      width: 90%;
+      max-width: 1400px;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      border: 3px solid #d4a55e;
+      position: relative;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .flower-modal-header {
+      background: linear-gradient(to right, #4a7c79, #5a8c85);
+      padding: 25px 40px;
+      border-radius: 16px 16px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .flower-modal-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      color: #f7f3e9;
+      margin: 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .flower-modal-close {
+      background: linear-gradient(to bottom, #e74c3c, #c0392b);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .flower-modal-close:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .flower-modal-body {
+      padding: 30px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* EXPENDITURE BREAKDOWN SECTION */
+    .expenditure-breakdown {
+      background: linear-gradient(145deg, #f7f3e9, #e8e1d1);
+      border-radius: 15px;
+      padding: 30px;
+      margin-bottom: 40px;
+      box-shadow: 0 8px 25px rgba(58, 92, 64, 0.1);
+      border: 2px solid #d4a55e;
+    }
+
+    .expenditure-breakdown h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: #3a5c40;
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #d4a55e;
+      padding-bottom: 15px;
+    }
+
+    .total-cost-display {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(to right, #4a7c79, #5a8c85);
+      border-radius: 12px;
+      color: white;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .total-cost-display h4 {
+      font-size: 28px;
+      margin-bottom: 10px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .total-cost-display .amount {
+      font-size: 42px;
+      font-weight: bold;
+      color: #d4a55e;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .expenditure-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .expenditure-item {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(58, 92, 64, 0.1);
+      transition: all 0.3s ease;
+      border-left: 5px solid #d4a55e;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .expenditure-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(58, 92, 64, 0.2);
+    }
+
+    .expenditure-item::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(to right, #d4a55e, #e8c17c);
+    }
+
+    .expenditure-category {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #3a5c40;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .expenditure-category i {
+      color: #d4a55e;
+      font-size: 22px;
+    }
+
+    .expenditure-amount {
+      font-size: 28px;
+      color: #4a7c79;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .expenditure-percentage {
+      font-size: 16px;
+      color: #5a7c60;
+      background: rgba(212, 165, 94, 0.1);
+      padding: 5px 12px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .expenditure-note {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(212, 165, 94, 0.1);
+      border-radius: 10px;
+      border-left: 4px solid #4a7c79;
+      font-size: 16px;
+      color: #5a7c60;
+      font-style: italic;
+    }
+
+    /* FLOWER CATALOG */
+    .flower-catalog {
+      margin-top: 50px;
+    }
+
+    .flower-catalog h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      color: #3a5c40;
+      text-align: center;
+      margin-bottom: 30px;
+      border-bottom: 3px solid #d4a55e;
+      padding-bottom: 15px;
+    }
+
+    .search-filter {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 300px;
+      padding: 14px 18px;
+      border: 2px solid #d4a55e;
+      border-radius: 12px;
+      font-size: 17px;
+      background: white;
+    }
+
+    .price-filter {
+      padding: 14px 18px;
+      border: 2px solid #d4a55e;
+      border-radius: 12px;
+      font-size: 17px;
+      background: white;
+      min-width: 200px;
+    }
+
+    .flower-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .flower-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(58, 92, 64, 0.1);
+      transition: all 0.3s ease;
+      border: 2px solid #e8e1d1;
+    }
+
+    .flower-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(58, 92, 64, 0.25);
+      border-color: #d4a55e;
+    }
+
+    .flower-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 2px solid #e8e1d1;
+    }
+
+    .flower-info {
+      padding: 20px;
+    }
+
+    .flower-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #3a5c40;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .flower-cost {
+      font-size: 18px;
+      color: #d4a55e;
+      font-weight: bold;
+      background: #f7f3e9;
+      padding: 8px 15px;
+      border-radius: 6px;
+      display: inline-block;
+      border: 1px solid #d4a55e;
+    }
+
+    /* Responsive Design */
+    @media screen and (max-width: 1024px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        flex-direction: row;
+        width: 100%;
+        overflow-x: auto;
+        height: auto;
+        position: relative;
+        top: 0;
+      }
+
+      .main h1 {
+        font-size: 60px;
+      }
+
+      .right-banner {
+        position: static;
+        margin-top: 20px;
+        text-align: center;
+        transform: none;
+      }
+
+      .flower-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+
+      .participants-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      }
+
+      .expenditure-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      #acknowledgements-panel {
+        width: 100%;
+        right: -100%;
+      }
+      
+      #acknowledgements-panel.open {
+        right: 0;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      header {
+        font-size: 28px;
+        padding: 0 20px;
+        height: 80px;
+      }
+
+      .main h1 {
+        font-size: 48px;
+      }
+
+      #comment-section h2, #acknowledgement h2 {
+        font-size: 32px;
+      }
+
+      .sidebar button {
+        padding: 12px 15px;
+        font-size: 15px;
+      }
+
+      .creativity-modal-header h2,
+      .flower-modal-header h2 {
+        font-size: 32px;
+      }
+
+      .participants-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .participant-name {
+        font-size: 16px;
+      }
+
+      .participant-role {
+        font-size: 12px;
+      }
+
+      .search-filter {
+        flex-direction: column;
+      }
+
+      .search-box, .price-filter {
+        min-width: 100%;
+      }
+
+      .acknowledgements-header h2 {
+        font-size: 26px;
+      }
+      
+      .category-header h3 {
+        font-size: 20px;
+      }
+      
+      .person-name {
+        font-size: 16px;
+      }
+
+      .total-cost-display .amount {
+        font-size: 32px;
+      }
+
+      .expenditure-amount {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div>ARCADIA</div>
+    <div>FAZLUL HAQUE HOUSE</div>
+  </header>
+
+  <!-- Layout -->
+  <div class="container">
+    <div class="sidebar">
+      <button onclick="scrollToSection('acknowledgement')"><i class="fas fa-home"></i> Arcadia</button>
+      <button onclick="showFlowerList()"><i class="fas fa-list"></i> Flower List</button>
+      <button onclick="showCreativityZone()"><i class="fas fa-lightbulb"></i> Creativity Zone</button>
+      <button onclick="showAcknowledgements()"><i class="fas fa-handshake"></i> Acknowledgements</button>
+      <button onclick="showCommentSection()"><i class="fas fa-comments"></i> Comments</button>
+    </div>
+
+    <div class="main">
+      <h1>ARCADIA</h1>
+    
+
+      <!-- ACKNOWLEDGEMENT SECTION (Main Content) -->
+      <section id="acknowledgement" >
+        <h2>
+          <div>Through endless struggle, they held their ground,</div>
+          <div>In quiet moments, their dreams were found,</div>
+          <div>And from the soil, hope did resound.</div>
+        </h2>
+        <p class="bangla">
+          <div>"খা খা মরুভূমি ,পুষ্প ছিল না বৃক্ষ মাঝে</div>
+          <div>দেখি আজ গোধূলি বেলা</div>
+          <div>পুষ্প দুলিছে আপন মনে"</div>
+          পৃথিবী যেন আজ রুক্ষ মলিন থাকা মরুভূমি।মানুষের বিবেকের মানদণ্ডে যে মরিচা ধরেছে তারই প্রভাবে পৃথিবী থেকে বিলীন হচ্ছে পৃথিবী সজীবতা যে বৃক্ষের বিনিময়ে আমাদের অস্তিত্ব টিকে আছে পৃথিবী হয়েছে প্রাণবন্ত নিজের স্বার্থের তাগিদে আজ সেই বৃক্ষকেই ধ্বংস করছে মানুষ । তবে সকল অবহেলা ও সার্থক উপেক্ষা করে খা খা মরুর বুকে প্রাণের সজীবতা ও সতেজতা আনার রয়েছে উদ্যোগ গ্রহণ করেছিল ক্যাডেট তাহারাত ও ক্যাডেট সুমন। সত্যি বলতে ফজলুল হক হাউজের সামনের এই জড়াজীর্ণ মরুভূমিকে প্রাণবন্ত করে তোলার প্রচেষ্টা খুব বেশি দিনের নয়। বাগান নাকি মরুভূমি এই উক্তিটি জাগ্রত করে হাউজের প্রকৃতিপ্রেমিকদের। সকলের ভ্রান্ত ধারণা ভুল করে প্রমাণের উদ্দেশ্যে মরুভূমিকে বাঁচানোর উদ্যোগ গ্রহণ করা হয়। ক্যাডেট ইমতিয়াজ এর নেতৃ্রিত এবং ক্যাডেট মাহমুদের সার্বিক সহযোগিতায় ধীরে ধীরে মরুভূমিতে প্রাণ সঞ্চারের সর্বোচ্চ প্রচেষ্টা চলতে থাকে। শত ব্যস্ততার মাঝেও তাদের নিয়েলস পরিশ্রম ও নিঃস্বার্থ আত্মত্যাগের ফলে গড়ে উঠেছে এই স্বর্গীয় নীলিমা ,ARCADIA। 
+          <div>ARCADIA- এর প্রতিটি ফুল যেন নিশীদের নীল আকাশের নক্ষত্র গুলির জীবন্ত প্রতিচ্ছবি। প্রতিটি সতেজ গাছ যেন হাউজের প্রতি শৃঙ্খলাবদ্ধ ক্যাডেটদের প্রতি মূর্তি। প্রতিটি পাতায় মিশে আছে বাগানের উন্নতিতে নিবেদিত এক একটি নীল প্রাণ ।</div>
+          সন্ধান সংগ্রাম বিজয় মূল মধ্য ধারণা করে নানা জাতের গাছ অনুসন্ধান তাতে ফুল ফুটানো সংগ্রামে বিজয়স্তম্ভ হিসেবে স্থাপিত হয় ফজলুল হক হাউজের এই বাগান.
+          <div>ARCADIA</div>
+          <div>বা</div>
+          <div>স্বর্গীয় নীলিমা</div>
+        </p>
+      </section>
+
+      <!-- COMMENT SECTION -->
+      <section id="comment-section">
+        <div class="section-header">
+          <h2>Share Your Thoughts</h2>
+          <button class="close-btn" onclick="hideCommentSection()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <form id="commentForm">
+          <div class="form-group">
+            <label for="role">Your Role</label>
+            <select id="role" required onchange="handleRoleChange(this)">
+              <option value="" disabled selected>Select your role</option>
+              <option>Principal</option>
+              <option>Vice Principal</option>
+              <option>Adjutant</option>
+              <option>Medical Officer</option>
+              <option>Mess OIC</option>
+              <option>House Master FH</option>
+              <option>House Master SH</option>
+              <option>House Master NH</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <input type="text" id="nameField" placeholder="Enter your full name">
+          </div>
+          
+          <div class="form-group">
+            <label for="comment">Your Comment</label>
+            <textarea id="comment" rows="5" placeholder="Share your thoughts about the competition..." required></textarea>
+          </div>
+          
+          <button type="submit">
+            <i class="fas fa-paper-plane"></i> Submit Comment
+          </button>
+        </form>
+
+        <div class="comment-list" id="commentList">
+          <h3>Recent Comments</h3>
+          <div class="no-comments" id="noComments">No comments yet. Be the first to share your thoughts!</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- CREATIVITY ZONE MODAL -->
+  <div id="creativity-zone-modal">
+    <div class="creativity-modal-content">
+      <div class="creativity-modal-header">
+        <h2>Creativity Zone - Team Members</h2>
+        <button class="creativity-modal-close" onclick="hideCreativityZone()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="creativity-modal-body">
+        <div class="participants-grid" id="participantsGrid">
+          <!-- Participants will be loaded here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOWER LIST MODAL -->
+  <div id="flower-list-modal">
+    <div class="flower-modal-content">
+      <div class="flower-modal-header">
+        <h2>Expenditure Breakdown & Flower Catalog</h2>
+        <button class="flower-modal-close" onclick="hideFlowerList()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="flower-modal-body">
+        <div class="expenditure-breakdown" id="expenditureBreakdown"></div>
+        <div class="flower-catalog">
+          <h3>Flower Catalog (85 Varieties)</h3>
+          <div class="search-filter">
+          
+          </div>
+          <div class="flower-grid" id="flowerGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACKNOWLEDGEMENTS SLIDE PANEL -->
+  <div id="acknowledgements-panel">
+    <div class="acknowledgements-header">
+      <h2><i class="fas fa-handshake"></i> Acknowledgements</h2>
+      <button class="acknowledgements-close" onclick="hideAcknowledgements()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="acknowledgements-body">
+      <div class="acknowledgements-intro">
+        <p>We extend our heartfelt gratitude to all those who have contributed to making this Inter House Gardening Competition a resounding success. Your support and dedication have helped Arcadia blossom into a beautiful reality.</p>
+      </div>
+      
+      <div class="acknowledgements-grid">
+        <!-- Chief Patron -->
+        <div class="acknowledgement-category">
+          <div class="category-header">
+            <h3><i class="fas fa-crown"></i> Chief Patron</h3>
+          </div>
+          <div class="person-list">
+            <div class="person">
+              <div class="person-icon">
+                <i class="fas fa-user-tie"></i>
+              </div>
+              <div class="person-info">
+                <div class="person-name">Col S. M. Foysol, psc</div>
+                <div class="person-title">Principal, Cadet College</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Patrons -->
+        <div class="acknowledgement-category">
+          <div class="category-header">
+            <h3><i class="fas fa-medal"></i> Patrons</h3>
+            
+          </div>
+          <div class="person-list">
+            <div class="person">
+              <div class="person-icon">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <div class="person-info">
+                <div class="person-name">A T M Moazzem Hossain</div>
+                <div class="person-title">Vice Principal</div>
+              </div>
+            </div>
+            <div class="person">
+              <div class="person-icon">
+                <i class="fas fa-user-graduate"></i>
+              </div>
+              <div class="person-info">
+                <div class="person-name">Maj. Abdullah Al Mamun</div>
+                <div class="person-title">Adjutant</div>
+              </div>
+            </div>
+            <div class="person">
+              <div class="person-icon">
+                <i class="fas fa-user-md"></i>
+              </div>
+              <div class="person-info">
+                <div class="person-name">Capt. Aminul Islam Rifat, AMC</div>
+                <div class="person-title">Medical Officer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Coordinators -->
+        <div class="acknowledgement-category">
+          <div class="category-header">
+            <h3><i class="fas fa-users"></i> Coordinators</h3>
+            
+          </div>
+          <div class="person-list">
+            <div class="person">
+              <div class="person-icon">
+                <i class="fas fa-home"></i>
+              </div>
+              <div class="person-info">
+                <div class="person-name">Dr. Abdus Salam</div>
+                <div class="person-title">House Master - Fazlul Haque House</div>
+              </div>
+            </div>
+            <div class="person">
+              <div class="person-icon">
+                <i class="fas fa-home"></i>
+              </div>
+              <div class="person-info">
+                <div class="person-name">Mr. Md. Rasheduzzaman</div>
+                <div class="person-title">House Master - Suhrawardy House</div>
+              </div>
+            </div>
+            <div class="person">
+              <div class="person-icon">
+                <i class="fas fa-home"></i>
+              </div>
+              <div class="person-info">
+                <div class="person-name">A K M Azizul Haque</div>
+                <div class="person-title">House Master - Nazrul House</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Special Thanks -->
+        <div class="acknowledgement-category">
+          <div class="category-header">
+            <h3><i class="fas fa-star"></i> Special Thanks To</h3>
+           
+          </div>
+          <div class="person-list">
+            <div class="person">
+              
+              <div class="person-info">
+                <div class="person-name">Ms. Mahbuba Yeasmin</div>
+                <div class="person-title">Mess OIC</div>
+              </div>
+            </div>
+            <div class="person">
+            
+              <div class="person-info">
+                <div class="person-name">Ms. Shamima Akter</div>
+                <div class="person-title">Assistant Professor</div>
+              </div>
+            </div>
+            <div class="person">
+          
+              <div class="person-info">
+                <div class="person-name">Mr. Syed Mehedi Hasan</div>
+                <div class="person-title">Demonstrator</div>
+              </div>
+            </div>
+            <div class="person">
+           
+              <div class="person-info">
+                <div class="person-name">All House Tutor of Fazlul Haque House</div>
+              </div>
+            </div>
+            <div class="person">
+              
+              <div class="person-info">
+                <div class="person-name">Mahmud Vai</div>
+                <div class="person-title">House Bearer</div>
+              </div>
+            </div>
+            <div class="person">
+            
+              <div class="person-info">
+                <div class="person-name">Zoynal Vai</div>
+                <div class="person-title">House Bearer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="acknowledgements-footer">
+        <p>With sincere appreciation,<br><strong>Fazlul Haque House Gardening Team</strong></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Participants data for Creativity Zone
+    const participants = {
+      "overallIncharge": [
+        { name: "Cadet Imtiaj", role: "Incharge", number: "3166" },
+        { name: "Cadet Mahmud", role: "Coordinator", number: "3192" }
+      ],
+      "design": [
+        { name: "Cadet Imtiaj", number: "3166" },
+        { name: "Cadet Mahmud", number: "3192" }
+      ],
+      "vegetableCorner": [
+        { name: "Cadet Imtiaj", number: "3166" },
+        { name: "Cadet Mahmud",  number: "3192" },
+        { name: "Cadet Tauhidul",  number: "3303" }
+      ],
+      "flowerPart": [
+        { name: "Cadet Imtiaj", number: "3166" },
+        { name: "Cadet Faysal",  number: "3159" },
+        { name: "Cadet Shafquat",  number: "3135" },
+        { name: "Cadet Faiyad",  number: "3385" },
+        { name: "Cadet Shohan",  number: "3371" }
+      ],
+      "cuttingProject": [
+        { name: "Cadet Imtiaj", number: "3166" },
+        { name: "Cadet Faysal", number: "3159" },
+        { name: "Cadet Mahmud", number: "3192" }
+      ],
+      "smartGarden": [
+        { name: "Cadet Mahmud", number: "3192" },
+        { name: "Cadet Alam", number: "3262" },
+        { name: "Cadet Tauhidul", number: "3303" }
+      ]
+    };
+
+    // Complete Flower Data in Bangla
+    const flowers = [
+      { name: "পান্থপাদপ", cost: "৳250", image: "https://images.unsplash.com/photo-1545241047-6083a3684597?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "সিলিভার অক", cost: "৳180", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "দোলনচাঁপা", cost: "৳150", image: "https://images.unsplash.com/photo-1553279768-865429fa0078?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "মুসান্ডা", cost: "৳120", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "গোলাপ দেশী", cost: "৳80", image: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "গোলাপ হাইব্রিড", cost: "৳120", image: "https://images.unsplash.com/photo-1527061011665-3652c757a4d4?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "গোলাপ লাল", cost: "৳90", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "গন্ধরাজ", cost: "৳100", image: "https://images.unsplash.com/photo-1530026405186-1c61bb0b84b9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "কামিনী", cost: "৳110", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "রঙ্গন হাইব্রিড", cost: "৳85", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "রঙ্গন দেশী", cost: "৳70", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "রঙ্গন লাল", cost: "৳75", image: "https://images.unsplash.com/photo-1582794543139-8ac9cad469a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "জবা", cost: "৳65", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "শ্বেত চাঁপা", cost: "৳95", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "সোনালু", cost: "৳130", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "কাটা মুকুট", cost: "৳140", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "অপরাজিতা সাদা", cost: "৳60", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "অপরাজিতা নীল", cost: "৳65", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "অপরাজিতা বেগুনী", cost: "৳70", image: "https://images.unsplash.com/photo-1582794543139-8ac9cad469a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "কুঞ্জলতা", cost: "৳85", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "পাতাবাহার", cost: "৳55", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "চেরি", cost: "৳160", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "বাগান বিলাস", cost: "৳90", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "অলকানন্দা হাইব্রিড", cost: "৳110", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "অলকানন্দা দেশী", cost: "৳95", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "চাইনিজ বট", cost: "৳200", image: "https://images.unsplash.com/photo-1582794543139-8ac9cad469a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "চিনা টগর", cost: "৳85", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "জেসমিন", cost: "৳75", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "ব্লিডিংহার্ট", cost: "৳150", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "কলিয়াস পাতাবাহার", cost: "৳65", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "চাইনীজ এপ কচু", cost: "৳70", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "সুখদর্শন", cost: "৳80", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "কাঠ গোলাপ লাল", cost: "৳95", image: "https://images.unsplash.com/photo-1582794543139-8ac9cad469a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "কাঠ গোলাপ সাদা", cost: "৳100", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "প্রজাপতি পাতা গাছ", cost: "৳120", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "পাতাবাহার", cost: "৳55", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "নাগ চাপা", cost: "৳130", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "জিনিয়া", cost: "৳60", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "পিটুনিয়া", cost: "৳45", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "এস্টার", cost: "৳50", image: "https://images.unsplash.com/photo-1582794543139-8ac9cad469a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "কাশী গাঁদা", cost: "৳75", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "ভারবিনা", cost: "৳65", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "ডায়ান্থাস", cost: "৳85", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "গাদা ইনকা -(সোনালি)", cost: "৳80", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "গাদা ইনকা- (হলুদ)", cost: "৳80", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "গাদা ইনকা- (কমলা)", cost: "৳70", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "গাদা হাইব্রিড", cost: "৳70", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "মোরগ ফুল", cost: "৳55", image: "https://images.unsplash.com/photo-1582794543139-8ac9cad469a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "ক্যালেন্ডুলা", cost: "৳60", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "কসমস হাইব্রিড", cost: "৳75", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "কসমস", cost: "৳65", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "ডালিয়া", cost: "৳90", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "চন্দ্রমল্লিকা হাইব্রিড", cost: "৳110", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "চন্দ্রমল্লিকা", cost: "৳95", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "স্নোবল", cost: "৳85", image: "https://images.unsplash.com/photo-1582794543139-8ac9cad469a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "সূর্যমুখী হাইব্রিড", cost: "৳120", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "হলিহক", cost: "৳70", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "ন্যাস্টারসিয়াম", cost: "৳50", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "অ্যালিসাম", cost: "৳40", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "প্যানসি", cost: "৳55", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "নয়ন তারা", cost: "৳60", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "গ্লাডুলাক্স", cost: "৳95", image: "https://images.unsplash.com/photo-1582794543139-8ac9cad469a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "মোরগঝুটি ফুল", cost: "৳45", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "ম্যাকার্থার পাম", cost: "৳200", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "মুলা শাক", cost: "৳25", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "পালং শাক", cost: "৳30", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "লাল শাক", cost: "৳35", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "ধনিয়া পাতা", cost: "৳20", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "টাইগার মরিচ", cost: "৳40", image: "https://images.unsplash.com/photo-1582794543139-8ac9cad469a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "মরিচ", cost: "৳35", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "টমেটো", cost: "৳50", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "বেগুন", cost: "৳45", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "আদা", cost: "৳60", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "ফুলকপি", cost: "৳55", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "বাঁধাকপি", cost: "৳50", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "মিষ্টি আলু", cost: "৳40", image: "https://images.unsplash.com/photo-1582794543139-8ac9cad469a3?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "আলু", cost: "৳35", image: "https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "ঢেঁড়স", cost: "৳30", image: "https://images.unsplash.com/photo-1590502593746-0b5b7760c8c9?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "লেমন গ্রাস", cost: "৳70", image: "https://images.unsplash.com/photo-1594281508288-23197b8f21d0?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "পেঁয়াজ", cost: "৳25", image: "https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "রসুন", cost: "৳20", image: "https://images.unsplash.com/photo-1503095396549-807759245b35?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "পেঁপে", cost: "৳150", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "মানি প্ল্যান্ট", cost: "৳150", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: "কলাবতী", cost: "৳150", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      { name: " বার্ডস নেস্ট ফার্ন", cost: "৳150", image: "https://images.unsplash.com/photo-1528795259021-d8c86e14354c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=80" },
+      
+    ];
+
+    // Expenditure breakdown data
+    const expenditureData = {
+      totalCost: 7450,
+      categories: [
+        { name: "Total Plant Cost", amount: 4375, icon: "fas fa-seedling", description: "85 varieties of flowers, vegetables, and trees" },
+        { name: "Labour Cost", amount: 1200,  icon: "fas fa-hard-hat", description: "Gardening labor and technical assistance" },
+        { name: "Bamboo Cost", amount: 450, icon: "fas fa-tree", description: "Bamboo structures and support systems" },
+        { name: "Fertilizer Cost", amount: 425,  icon: "fas fa-flask", description: "Organic fertilizers and soil nutrients" },
+        { name: "Others Cost", amount: 1000,  icon: "fas fa-tools", description: "Tools, decorations, and miscellaneous items" }
+      ]
+    };
+
+    // Modal functions
+    function showCreativityZone() {
+      const modal = document.getElementById('creativity-zone-modal');
+      modal.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+      renderParticipants();
+    }
+
+    function hideCreativityZone() {
+      const modal = document.getElementById('creativity-zone-modal');
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    function showFlowerList() {
+      const modal = document.getElementById('flower-list-modal');
+      modal.style.display = 'block';
+      document.body.style.overflow = 'hidden';
+      renderExpenditureBreakdown();
+      renderFlowers(flowers);
+      setupFlowerFilters();
+    }
+
+    function hideFlowerList() {
+      const modal = document.getElementById('flower-list-modal');
+      modal.style.display = 'none';
+      document.body.style.overflow = 'auto';
+    }
+
+    // Acknowledgements Panel Functions
+    function showAcknowledgements() {
+      const panel = document.getElementById('acknowledgements-panel');
+      panel.classList.add('open');
+      
+      // Create overlay if it doesn't exist
+      let overlay = document.querySelector('.acknowledgements-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'acknowledgements-overlay';
+        overlay.onclick = hideAcknowledgements;
+        document.body.appendChild(overlay);
+      }
+      overlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function hideAcknowledgements() {
+      const panel = document.getElementById('acknowledgements-panel');
+      panel.classList.remove('open');
+      
+      const overlay = document.querySelector('.acknowledgements-overlay');
+      if (overlay) {
+        overlay.classList.remove('active');
+        setTimeout(() => {
+          if (!overlay.classList.contains('active')) {
+            overlay.remove();
+          }
+        }, 300);
+      }
+      
+      document.body.style.overflow = 'auto';
+    }
+
+    function scrollToSection(id) {
+      const section = document.getElementById(id);
+      if (section) {
+        section.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Render participants in Creativity Zone
+    function renderParticipants() {
+      const participantsGrid = document.getElementById('participantsGrid');
+      participantsGrid.innerHTML = '';
+
+      const sections = [
+        { key: "overallIncharge", title: "Overall Incharge", icon: "fas fa-crown" },
+        { key: "design", title: "Design Team", icon: "fas fa-palette" },
+        { key: "vegetableCorner", title: "Vegetable Corner", icon: "fas fa-carrot" },
+        { key: "flowerPart", title: "Flower Section", icon: "fas fa-seedling"},
+        { key: "cuttingProject", title: "Cutting Project", icon: "fas fa-cut" },
+        { key: "smartGarden", title: "Smart Garden", icon: "fas fa-robot" }
+      ];
+
+      sections.forEach(section => {
+        const sectionDiv = document.createElement('div');
+        sectionDiv.className = 'team-section';
+        
+        let participantsHTML = '';
+        participants[section.key].forEach(person => {
+          participantsHTML += `
+            <div class="participant">
+              <div class="participant-icon">
+                <i class="${section.icon}"></i>
+              </div>
+              <div class="participant-info">
+                <div class="participant-name">${person.name}</div>
+                ${person.role ? `<div class="participant-role">${person.role}</div>` : ''}
+              </div>
+              <div class="participant-number">${person.number}</div>
+            </div>
+          `;
+        });
+
+        sectionDiv.innerHTML = `
+          <div class="team-header">
+            <h3>${section.title}</h3>
+            <div class="count">${participants[section.key].length} Members</div>
+          </div>
+          <div class="participant-list">
+            ${participantsHTML}
+          </div>
+        `;
+
+        participantsGrid.appendChild(sectionDiv);
+      });
+    }
+
+    // Render expenditure breakdown
+    function renderExpenditureBreakdown() {
+      const expenditureBreakdown = document.getElementById('expenditureBreakdown');
+      let categoriesHTML = '';
+      
+      expenditureData.categories.forEach(category => {
+        const percentage = ((category.amount / expenditureData.totalCost) * 100).toFixed(1);
+        categoriesHTML += `
+          <div class="expenditure-item">
+            <div class="expenditure-category">
+              <i class="${category.icon}"></i>
+              <span>${category.name}</span>
+            </div>
+            <div class="expenditure-amount">৳ ${category.amount.toLocaleString()}</div>
+            
+            <p>${category.description}</p>
+          </div>
+        `;
+      });
+
+      expenditureBreakdown.innerHTML = `
+        <h3>Total Project Expenditure Breakdown</h3>
+        
+        <div class="total-cost-display">
+          <h4>Total Project Cost</h4>
+          <div class="amount">৳ ${expenditureData.totalCost.toLocaleString()}</div>
+          <p>Fazlul Haque House - Arcadia Garden Project</p>
+        </div>
+        
+        <div class="expenditure-grid">
+          ${categoriesHTML}
+        </div>
+        
+        <div class="expenditure-note">
+          <strong>Note:</strong> All costs are in Bangladeshi Taka (BDT). The project includes  varieties of plants, flowers, and vegetables carefully selected for the Arcadia garden.
+        </div>
+      `;
+    }
+
+    // Render flowers
+    function renderFlowers(flowerList) {
+      const flowerGrid = document.getElementById('flowerGrid');
+      flowerGrid.innerHTML = '';
+      
+      flowerList.forEach(flower => {
+        const flowerCard = document.createElement('div');
+        flowerCard.className = 'flower-card';
+        
+        flowerCard.innerHTML = `
+          
+            <div class="flower-name">${flower.name}</div>
+           
+          </div>
+        `;
+        
+        flowerGrid.appendChild(flowerCard);
+      });
+    }
+
+    
+
+    function filterFlowers() {
+      const searchTerm = document.getElementById('flowerSearch').value.toLowerCase();
+      const priceFilterValue = document.getElementById('priceFilter').value;
+      
+      let filteredFlowers = flowers.filter(flower => {
+        const matchesSearch = flower.name.toLowerCase().includes(searchTerm);
+        let matchesPrice = true;
+        
+        if (priceFilterValue) {
+          const price = parseInt(flower.cost.replace('৳', ''));
+          if (priceFilterValue === 'low') {
+            matchesPrice = price >= 20 && price <= 60;
+          } else if (priceFilterValue === 'medium') {
+            matchesPrice = price >= 65 && price <= 120;
+          } else if (priceFilterValue === 'high') {
+            matchesPrice = price >= 130;
+          }
+        }
+        
+        return matchesSearch && matchesPrice;
+      });
+      
+      renderFlowers(filteredFlowers);
+    }
+
+    // Comment section functions
+    function showCommentSection() {
+      const commentSection = document.getElementById('comment-section');
+      commentSection.style.display = 'block';
+      scrollToSection('comment-section');
+    }
+
+    function hideCommentSection() {
+      const commentSection = document.getElementById('comment-section');
+      commentSection.style.display = 'none';
+    }
+
+    function handleRoleChange(select) {
+      const nameField = document.getElementById('nameField');
+      if (select.value === "other") {
+        nameField.style.display = 'block';
+        nameField.required = true;
+      } else {
+        nameField.style.display = 'none';
+        nameField.required = false;
+      }
+    }
+
+    // Comment management
+    const form = document.getElementById('commentForm');
+    const commentList = document.getElementById('commentList');
+    const noComments = document.getElementById('noComments');
+    
+    let commentIdCounter = 0;
+    let comments = [];
+
+    function addCommentToDOM(name, text, id = null) {
+      const commentId = id || `comment-${commentIdCounter++}`;
+      const currentDate = new Date().toLocaleDateString();
+      
+      const div = document.createElement('div');
+      div.className = 'comment';
+      div.id = commentId;
+      
+      div.innerHTML = `
+        <div class="comment-header">
+          <strong>${name}</strong>
+          <div class="comment-actions">
+            <button class="comment-action edit-action" onclick="enableEdit('${commentId}')">
+              <i class="fas fa-edit"></i>
+            </button>
+            <button class="comment-action delete-action" onclick="deleteComment('${commentId}')">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+        <p>${text}</p>
+        <div class="edit-form" id="edit-form-${commentId}">
+          <textarea rows="3">${text}</textarea>
+          <div class="edit-actions">
+            <button class="save-btn" onclick="saveEdit('${commentId}')">Save</button>
+            <button class="cancel-btn" onclick="cancelEdit('${commentId}')">Cancel</button>
+          </div>
+        </div>
+        <div class="comment-meta">
+          <span>${currentDate}</span>
+          <span><i class="fas fa-heart"></i> Like</span>
+        </div>
+      `;
+      
+      commentList.appendChild(div);
+      noComments.style.display = 'none';
+      
+      if (!id) {
+        comments.push({
+          id: commentId,
+          name: name,
+          text: text,
+          date: currentDate
+        });
+      }
+    }
+
+    function enableEdit(commentId) {
+      const editForm = document.getElementById(`edit-form-${commentId}`);
+      editForm.style.display = 'block';
+    }
+
+    function cancelEdit(commentId) {
+      const editForm = document.getElementById(`edit-form-${commentId}`);
+      editForm.style.display = 'none';
+    }
+
+    function saveEdit(commentId) {
+      const editForm = document.getElementById(`edit-form-${commentId}`);
+      const textarea = editForm.querySelector('textarea');
+      const newText = textarea.value.trim();
+      
+      if (newText) {
+        const commentElement = document.getElementById(commentId);
+        const commentText = commentElement.querySelector('p');
+        commentText.textContent = newText;
+        
+        const commentIndex = comments.findIndex(c => c.id === commentId);
+        if (commentIndex !== -1) {
+          comments[commentIndex].text = newText;
+        }
+        
+        editForm.style.display = 'none';
+      }
+    }
+
+    function deleteComment(commentId) {
+      if (confirm('Are you sure you want to delete this comment?')) {
+        const commentElement = document.getElementById(commentId);
+        commentElement.remove();
+        
+        comments = comments.filter(c => c.id !== commentId);
+        
+        if (comments.length === 0) {
+          noComments.style.display = 'block';
+        }
+      }
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const role = document.getElementById('role').value;
+      const nameInput = document.getElementById('nameField');
+      const comment = document.getElementById('comment').value.trim();
+      let displayName = role;
+
+      if (role === "other") {
+        displayName = nameInput.value.trim() || "Anonymous";
+      }
+
+      if (displayName && comment) {
+        addCommentToDOM(displayName, comment);
+        
+        form.reset();
+        document.getElementById('nameField').style.display = 'none';
+        
+        alert('Thank you for your comment!');
+      }
+    });
+
+    // Close modals when clicking outside
+    window.onclick = function(event) {
+      const creativityModal = document.getElementById('creativity-zone-modal');
+      const flowerModal = document.getElementById('flower-list-modal');
+      
+      if (event.target === creativityModal) hideCreativityZone();
+      if (event.target === flowerModal) hideFlowerList();
+    };
+
+    // Close modals with Escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        hideAcknowledgements();
+        hideCreativityZone();
+        hideFlowerList();
+      }
+    });
+
+    // Initialize
+    renderParticipants();
+  </script>
+</body>
+</html>
